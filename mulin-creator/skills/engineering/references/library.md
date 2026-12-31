@@ -32,12 +32,19 @@ projects reference. Four places hold library state, and the tools keep them apar
 ## The repository is shared
 
 - **`uninstall_library` breaks every project that references that version, not just this
-  one.** They turn `missing` and stop building until it is installed again. If the user
+  one.** The next time they open, they are `missing` it and stop building until it is
+  installed again. An open project keeps the one it has until it is closed. If the user
   didn't ask for it on the spot, **ask first.** To stop using a library in this project,
   `remove_library_reference` is the tool.
 - **`install_library` won't replace an installed version unless told to.** An identical
   name and version rejects with `library.already_installed`; pass `replace: true` only when
   the user means to overwrite it.
+- **`storeChanged: true` means this project still uses the earlier library.** Someone replaced
+  or uninstalled it on this PC after the project started using it. Builds keep using the
+  earlier one and warn. To move to the one on this PC, call `update_library_reference` with
+  the same version (on the direct reference), or reopen the project.
+- **`unreadable` and `library.store_unreadable` are not `missing`.** The library may be
+  installed but can't be read right now. Don't reinstall; tell the user what `message` says.
 
 ## Online repositories
 
