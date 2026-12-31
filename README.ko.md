@@ -1,4 +1,4 @@
-# MuLiN 플러그인
+# MuLiN AI 플러그인
 
 *English: [README.md](README.md)*
 
@@ -14,14 +14,14 @@ AI 앱을 MXOn 의 PLC 플랫폼 [MuLiN](https://www.mxon.co.kr) 에 잇는 공�
 Claude Code:
 
 ```
-/plugin marketplace add mxon-labs/mulin-plugins
+/plugin marketplace add mxon-labs/mulin-ai-plugins
 /plugin install mulin-creator@mxon
 ```
 
 Codex:
 
 ```
-codex plugin marketplace add mxon-labs/mulin-plugins
+codex plugin marketplace add mxon-labs/mulin-ai-plugins
 codex plugin add mulin-creator@mxon
 ```
 
@@ -31,7 +31,7 @@ codex plugin add mulin-creator@mxon
 
 ## 의견
 
-버그와 기능 요청은 [Issues](https://github.com/mxon-labs/mulin-plugins/issues) 에 남겨 주십시오. Pull request 는 받지 않습니다. 보안 취약점은 [SECURITY.md](SECURITY.md) 를 보십시오.
+버그와 기능 요청은 [Issues](https://github.com/mxon-labs/mulin-ai-plugins/issues) 에 남겨 주십시오. Pull request 는 받지 않습니다. 보안 취약점은 [SECURITY.md](SECURITY.md) 를 보십시오.
 
 ## 라이선스
 

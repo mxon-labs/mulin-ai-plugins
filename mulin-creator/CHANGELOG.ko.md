@@ -10,7 +10,7 @@
 Creator 에 붙어 있는지 물어본다) — 이 플러그인의 버전, 도구 목록이 나온 Creator 버전,
 그리고 붙을 수 있는 Creator 창마다의 버전을 낸다. Creator 가 항목이 요구하는 것보다
 낡았으면 두 갈래다 — Creator 를 올리거나, 그 Creator 에 맞는 플러그인 버전을 쓴다.
-[Tags](https://github.com/mxon-labs/mulin-plugins/tags) 에서 그 버전의 소스를 받아 풀고
+[Tags](https://github.com/mxon-labs/mulin-ai-plugins/tags) 에서 그 버전의 소스를 받아 풀고
 `claude --plugin-dir <푼 폴더>\mulin-creator` 로 Claude Code 를 띄운다(0.3.1 까지는 푼 폴더 자체).
 
 ## 0.3.3 — 발행 전
