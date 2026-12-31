@@ -1,4 +1,4 @@
-# MuLiN Plugins
+# MuLiN AI Plugins
 
 *한국어: [README.ko.md](README.ko.md)*
 
@@ -14,14 +14,14 @@ Official plugins that connect AI apps to [MuLiN](https://www.mxon.co.kr), the PL
 Claude Code:
 
 ```
-/plugin marketplace add mxon-labs/mulin-plugins
+/plugin marketplace add mxon-labs/mulin-ai-plugins
 /plugin install mulin-creator@mxon
 ```
 
 Codex:
 
 ```
-codex plugin marketplace add mxon-labs/mulin-plugins
+codex plugin marketplace add mxon-labs/mulin-ai-plugins
 codex plugin add mulin-creator@mxon
 ```
 
@@ -31,7 +31,7 @@ This repository was named `mulin-creator` before. If you registered it under tha
 
 ## Feedback
 
-Report bugs and request features in [Issues](https://github.com/mxon-labs/mulin-plugins/issues). We do not accept pull requests. To report a vulnerability, see [SECURITY.md](SECURITY.md).
+Report bugs and request features in [Issues](https://github.com/mxon-labs/mulin-ai-plugins/issues). We do not accept pull requests. To report a vulnerability, see [SECURITY.md](SECURITY.md).
 
 ## License
 

@@ -12,7 +12,7 @@ connects to it.
 
 Windows only. Because Creator itself is Windows only.
 
-**You get it from GitHub** — `https://github.com/mxon-labs/mulin-plugins`. It does not ship
+**You get it from GitHub** — `https://github.com/mxon-labs/mulin-ai-plugins`. It does not ship
 inside the Creator installer. It's released separately, so a new Creator installer doesn't
 refresh it — this side updates on its own schedule.
 
@@ -44,11 +44,11 @@ is up, see "When more than one Creator window is running" below.
 Register the marketplace and install the plugin. Two lines.
 
 ```
-/plugin marketplace add mxon-labs/mulin-plugins
+/plugin marketplace add mxon-labs/mulin-ai-plugins
 /plugin install mulin-creator@mxon
 ```
 
-`mxon-labs/mulin-plugins` is the GitHub repository of the MuLiN plugins. It's public, so no
+`mxon-labs/mulin-ai-plugins` is the GitHub repository of the MuLiN plugins. It's public, so no
 account is needed. Claude Code fetches the repository itself — **you don't need to download
 anything up front.**
 
@@ -108,7 +108,7 @@ claude plugin update mulin-creator@mxon --scope project
 Codex installs from this same repository. Two lines, as on Claude Code.
 
 ```
-codex plugin marketplace add mxon-labs/mulin-plugins
+codex plugin marketplace add mxon-labs/mulin-ai-plugins
 codex plugin add mulin-creator@mxon
 ```
 
@@ -132,7 +132,7 @@ breaks the moment the port changes. The bridge exists to eliminate exactly that 
 ## Other MCP clients
 
 Download the source zip of the latest `mulin-creator` version from
-[Tags](https://github.com/mxon-labs/mulin-plugins/tags), unpack it, and launch the bridge
+[Tags](https://github.com/mxon-labs/mulin-ai-plugins/tags), unpack it, and launch the bridge
 over stdio. Call wherever you unpacked it `<repo path>`. Up to 0.3.1 the tags are named `v0.3.1`
 and `scripts` is at the top of the source, so leave `mulin-creator\` out of the path.
 

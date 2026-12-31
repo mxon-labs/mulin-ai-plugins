@@ -12,7 +12,7 @@
 
 Windows 전용이다. Creator 가 Windows 전용이기 때문이다.
 
-**받는 곳은 GitHub 다** — `https://github.com/mxon-labs/mulin-plugins`. Creator 설치본에는
+**받는 곳은 GitHub 다** — `https://github.com/mxon-labs/mulin-ai-plugins`. Creator 설치본에는
 들어 있지 않다. 따로 올라가므로 새 Creator 를 깔아도 이쪽이 새로워지지 않는다 — 이쪽은
 이쪽 걸음으로 갱신된다.
 
@@ -42,11 +42,11 @@ Creator 를 띄우면 MCP 서버가 자동으로 켜진다. 포트는 29500 부�
 마켓플레이스로 등록하고 플러그인을 설치한다. 두 줄이다.
 
 ```
-/plugin marketplace add mxon-labs/mulin-plugins
+/plugin marketplace add mxon-labs/mulin-ai-plugins
 /plugin install mulin-creator@mxon
 ```
 
-`mxon-labs/mulin-plugins` 는 MuLiN 플러그인의 GitHub 저장소다. 공개 저장소이므로 계정 없이
+`mxon-labs/mulin-ai-plugins` 는 MuLiN 플러그인의 GitHub 저장소다. 공개 저장소이므로 계정 없이
 등록된다. Claude Code 가 저장소를 직접 받아 오니 **파일을 미리 내려받아 둘 필요는 없다.**
 
 설치하면 얻는 것:
@@ -102,7 +102,7 @@ claude plugin update mulin-creator@mxon --scope project
 Codex 도 같은 저장소에서 받는다. Claude Code 와 같이 두 줄이다.
 
 ```
-codex plugin marketplace add mxon-labs/mulin-plugins
+codex plugin marketplace add mxon-labs/mulin-ai-plugins
 codex plugin add mulin-creator@mxon
 ```
 
@@ -125,7 +125,7 @@ Codex 의 HTTP 방식(`url` + `bearer_token_env_var`)은 쓰지 않는다 — UR
 
 ## 그 외 MCP 클라이언트
 
-[Tags](https://github.com/mxon-labs/mulin-plugins/tags) 에서 가장 최근 `mulin-creator` 버전의
+[Tags](https://github.com/mxon-labs/mulin-ai-plugins/tags) 에서 가장 최근 `mulin-creator` 버전의
 소스 zip 을 받아 풀고, 브리지를 stdio 방식으로 띄운다. 푼 곳을 `<저장소 경로>` 라 한다.
 0.3.1 까지는 태그 이름이 `v0.3.1` 꼴이고 `scripts` 가 소스의 맨 위에 있으므로 경로에서 `mulin-creator\` 를 뺀다.
 

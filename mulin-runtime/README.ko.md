@@ -21,7 +21,7 @@ PLC 가 왜 멈췄는지, 변수가 어떻게 움직이는지, 통신이 정상�
 
 ## 받는 파일
 
-[Releases](https://github.com/mxon-labs/mulin-plugins/releases) 에서 받는다. ChatGPT 와 Claude Code 는
+[Releases](https://github.com/mxon-labs/mulin-ai-plugins/releases) 에서 받는다. ChatGPT 와 Claude Code 는
 `mulin-runtime-<버전>.zip` 을 쓴다. 옮기지 않을 폴더에 푼다. 저장소의 소스에는 장비에 연결하는 프로그램이
 없어서 그것만으로는 동작하지 않는다.
 

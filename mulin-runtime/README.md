@@ -25,7 +25,7 @@ that is not acceptable.
 
 ## The files
 
-Download them from [Releases](https://github.com/mxon-labs/mulin-plugins/releases). ChatGPT and Claude Code
+Download them from [Releases](https://github.com/mxon-labs/mulin-ai-plugins/releases). ChatGPT and Claude Code
 use `mulin-runtime-<version>.zip`: unpack it to a folder that stays where it is. The source in the
 repository does not have the program that makes the connection, so it does not work by itself.
 

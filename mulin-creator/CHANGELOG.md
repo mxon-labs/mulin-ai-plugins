@@ -11,7 +11,7 @@ the AI which Creator it is connected to): it shows this plugin's version, the Cr
 version its tool list came from, and the version of every Creator window. If your Creator
 is older than an entry requires, you have two moves: upgrade Creator, or use the plugin
 version that matches it. Download that version's source from
-[Tags](https://github.com/mxon-labs/mulin-plugins/tags), unpack it, and start Claude Code with
+[Tags](https://github.com/mxon-labs/mulin-ai-plugins/tags), unpack it, and start Claude Code with
 `claude --plugin-dir <unpacked folder>\mulin-creator` (up to 0.3.1, the unpacked folder itself).
 
 ## 0.3.3 — unreleased
