@@ -1,0 +1,16 @@
+{
+  "name": "mxon-runtime",
+  "description": "MuLiN Runtime plugin from MXOn Corporation for AI clients.",
+  "owner": {
+    "name": "MXOn Corporation"
+  },
+  "plugins": [
+    {
+      "name": "mulin-runtime",
+      "source": "./",
+      "description": "Reads the state of MuLiN PLC runtimes on the local network — faults, events, variables, task timing, communication.",
+      "version": "0.1.0",
+      "keywords": ["plc", "iec-61131", "mulin", "runtime", "diagnosis"]
+    }
+  ]
+}

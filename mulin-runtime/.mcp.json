@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "mulin-runtime": {
+      "type": "stdio",
+      "command": "${CLAUDE_PLUGIN_ROOT}/connector/mulin-ai-connector.exe",
+      "args": ["serve"]
+    }
+  }
+}
