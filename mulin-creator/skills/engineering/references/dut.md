@@ -47,7 +47,7 @@
   `rename_dut` with a dotted `newName` renames and moves at once. Variables and members
   that use the type follow. `before` carries `namespace`, so sending it back undoes a move.
 
-**The project tree doesn't follow along.** `add_dut`·`delete_dut`·`rename_dut` don't
+**The project tree doesn't follow along when you add or delete.** `add_dut`·`delete_dut` don't
 refresh the tree view — the value changes correctly and
 `list_duts`·`list_pages`·`open_page` reflect it right away, but for a person to find it on
 screen they must **close and reopen the project.** If the user says they can't find a DUT

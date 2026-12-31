@@ -29,6 +29,14 @@ aimed at the wrong one.
 Calling `build_project` first to be safe just spends the same minutes twice. Build on its
 own when you want the errors and warnings without touching equipment.
 
+## Finding out why a device stopped
+
+`get_device_status` shows only the fault the device is in now. What happened before that — or
+before someone reset it — is in `list_device_events`. Start with `minimumLevel: "MINOR_ERROR"` to
+find the fault, then read without a level around that time: the INFO events just before it (a
+download, a mode change, a lost connection) usually say what led to it. In a redundant project
+read **both** slots — after a switchover the fault is on the device that is no longer active.
+
 ## Monitoring
 
 If a ladder tool rejects an edit and nothing about the ladder looks wrong, **check the

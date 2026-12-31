@@ -1,0 +1,30 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "mulin-runtime",
+  "version": "0.1.0",
+  "description": "Connects to MuLiN PLC runtimes on the local network and reads their state — why a PLC stopped, events, variable values and trends, task timing, and communication. With an account that is allowed to, writes variables and starts, stops or restarts the PLC after asking. Give the address of the device; nothing has to be set up first.",
+  "author": {
+    "name": "MXOn Corporation"
+  },
+  "license": "Proprietary",
+  "keywords": ["plc", "iec-61131", "mulin", "runtime", "diagnosis"],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "MuLiN Runtime",
+        "shortDescription": "Find out why a MuLiN PLC stopped, from the chat",
+        "longDescription": "Connects to MuLiN PLC runtimes on the local network and reads their state: why a PLC stopped, events, variable values and trends, task timing, and communication. With an account that is allowed to, writes variables and starts, stops or restarts the PLC after asking. Give the address of the device; nothing has to be set up first. Windows only.",
+        "developerName": "MXOn Corporation",
+        "category": "Engineering",
+        "capabilities": ["Interactive", "Read", "Write"],
+        "defaultPrompt": [
+          "Why did the PLC at 192.0.2.10 stop?",
+          "Show the current values of the motor variables on the PLC.",
+          "Is any communication on the PLC failing?"
+        ],
+        "composerIcon": "./assets/icon.png",
+        "logo": "./assets/icon.png"
+      }
+    }
+  }
+}

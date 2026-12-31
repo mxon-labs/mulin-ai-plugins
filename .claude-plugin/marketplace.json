@@ -1,16 +1,25 @@
 {
   "name": "mxon",
-  "description": "Plugins from MXOn Corporation for AI clients.",
+  "description": "MuLiN plugins from MXOn Corporation for AI clients.",
   "owner": {
     "name": "MXOn Corporation"
   },
   "plugins": [
     {
       "name": "mulin-creator",
-      "source": "./",
+      "source": {
+        "source": "url",
+        "url": "https://github.com/mxon-labs/mulin-plugins.git",
+        "ref": "v0.3.1"
+      },
       "description": "Operates a running MuLiN Creator — projects, POUs, ladder, variables, tasks, build, download.",
-      "version": "0.3.1",
-      "keywords": ["plc", "ladder", "iec-61131", "mulin", "creator"]
+      "keywords": [
+        "plc",
+        "ladder",
+        "iec-61131",
+        "mulin",
+        "creator"
+      ]
     }
   ]
 }

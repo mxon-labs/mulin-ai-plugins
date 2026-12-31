@@ -9,8 +9,83 @@ where it was. Every entry below names the Creator it needs.
 To see the pair you are actually running, call the `list_creator_instances` tool (or ask
 the AI which Creator it is connected to): it shows this plugin's version, the Creator
 version its tool list came from, and the version of every Creator window. If your Creator
-is older than an entry requires, you have two moves: upgrade Creator, or check out the
-plugin version that matches it (`git checkout v0.1.0`).
+is older than an entry requires, you have two moves: upgrade Creator, or use the plugin
+version that matches it. Download that version's source from
+[Tags](https://github.com/mxon-labs/mulin-plugins/tags), unpack it, and start Claude Code with
+`claude --plugin-dir <unpacked folder>\mulin-creator` (up to 0.3.1, the unpacked folder itself).
+
+## 0.3.3 — unreleased
+
+**Requires MuLiN Creator TBD (the release that adds view types to the watch list)** — with an
+older Creator the watch list, online library and event log tools below are missing and `add_to_watch_list`
+takes names only.
+
+### Added
+
+- The AI can read a direct-address row in a watch window (`%MW10`, `%MD20` …) as another type of
+  the same size and in radix 10, 16, 2 or 8: per item in `add_to_watch_list`, or later with
+  `set_watch_list_view`. `get_watch_list` shows the type and radix of each such row.
+- The AI can look through the online library repositories you connected in Creator and install
+  from them. It shows what will be downloaded and from where, and installs after you agree.
+- When a project uses libraries that do not work with your Creator, the AI can find versions that
+  do, show which pins and methods change, and update them together.
+- When a project uses libraries that are not on this PC, the AI sees where they came from and can
+  install the same versions. It also tells you when a library's content differs from the one the
+  project used, and records the new content only after you agree.
+- `export_library_package` with `shareList` also writes the library list that lets others connect
+  the folder as an online repository.
+- `list_device_events` reads the event log kept on the connected device — starts, stops, faults and
+  downloads, newest first — so the AI can look into why a device stopped earlier. It filters by
+  severity and time, and in a redundant project reads either device.
+- `undo_watch_list` undoes or redoes one step in a watch window, like Ctrl+Z / Ctrl+Y there.
+- `write_variable_values` writes a whole array when given the path without an index and a JSON
+  array of every element. With an older Creator, write arrays one element at a time.
+
+### Changed
+
+- The global decimal/hex display setting is gone from Creator; integers show in decimal
+  everywhere except watch rows given a radix.
+- Ladder boxes always show, and read back as, the qualified name of the FC or FB they call
+  (`Conveyor.Belt`), even when a short name was entered.
+- `rename_pou` and `rename_dut` change C++ code right away, including other C++ files when the
+  element is global, and a person can undo the whole rename with one Ctrl+Z in the project tree.
+- A name in a namespace can be the same as a global name: `Conveyor.Speed` next to a global
+  `Speed`. Inside `Conveyor`, `Speed` means `Conveyor.Speed`, and `.Speed` names the global one
+  in ladder and type names. Older Creators refuse such names.
+- `add_variable` and `update_variable` warn (`variable.array_invalid`,
+  `variable.initial_value_invalid`) when they store an array range or initial value that the
+  variable table shows in red, such as `[1..0]` or `[5]` on a non-array. Before, the call
+  succeeded silently and only the build failed.
+- OUTPUT and IN_OUT variables take no initial value. `add_variable` and `update_variable` refuse
+  one with `variable.initial_value_not_allowed` (clearing it with an empty string still works),
+  and a variable that already has one fails the build with EMD06022. The variable table closes
+  that cell too.
+
+### Fixed
+
+- `read_variable_values` returns BYTE array elements of 128 and above as they are; they came back
+  as huge numbers.
+- `delete_pou` right after `delete_variable` no longer fails.
+- `start_plc` sent while a device restarts is no longer lost: it answers
+  `device.transfer_in_progress`, and the AI calls it again. The device needs the matching Runtime.
+
+## 0.3.2 — 2026-12-22
+
+**Requires MuLiN Creator TBD (the release that adds modifiers on ladder box pins)** — with an
+older Creator the box pin modifiers below are not accepted, and an edge inside a function still
+builds.
+
+### Added
+
+- The AI can put rising, falling and invert modifiers on a box's BOOL input pins and invert or
+  rising/falling on its power input (invert only on the power output), and reads them back.
+  Before, it had to draw a separate edge or inverted contact in front of the pin.
+
+### Changed
+
+- A rising or falling edge inside a function (FC) body — a P/N contact or coil, or a box pin or
+  power input edge — now fails the build, because every call of the function would share one
+  edge state. The AI knows this and keeps edges out of function bodies; invert is still allowed.
 
 ## 0.3.1 — 2026-12-21
 

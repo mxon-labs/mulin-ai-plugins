@@ -9,8 +9,65 @@
 지금 쓰고 있는 짝을 확인하려면 `list_creator_instances` 도구를 부른다(또는 AI 에게 어느
 Creator 에 붙어 있는지 물어본다) — 이 플러그인의 버전, 도구 목록이 나온 Creator 버전,
 그리고 붙을 수 있는 Creator 창마다의 버전을 낸다. Creator 가 항목이 요구하는 것보다
-낡았으면 두 갈래다 — Creator 를 올리거나, 그 Creator 에 맞는 플러그인 버전을 받는다
-(`git checkout v0.1.0`).
+낡았으면 두 갈래다 — Creator 를 올리거나, 그 Creator 에 맞는 플러그인 버전을 쓴다.
+[Tags](https://github.com/mxon-labs/mulin-plugins/tags) 에서 그 버전의 소스를 받아 풀고
+`claude --plugin-dir <푼 폴더>\mulin-creator` 로 Claude Code 를 띄운다(0.3.1 까지는 푼 폴더 자체).
+
+## 0.3.3 — 발행 전
+
+**MuLiN Creator TBD(감시창 보기 형이 들어간 릴리스)가 필요하다** — 그보다 옛 Creator 에는 아래 감시창·온라인
+라이브러리·이벤트 로그 도구가 없고, `add_to_watch_list` 는 이름만 받는다.
+
+### 새 기능
+
+- AI 가 감시창의 직접 주소 행(`%MW10`, `%MD20` …)을 같은 크기의 다른 형과 10·16·2·8 진법으로 보게 한다 —
+  `add_to_watch_list` 의 항목마다, 또는 뒤에 `set_watch_list_view` 로. `get_watch_list` 가 그 행의 형·진법을 낸다.
+- AI 가 Creator 에 연결한 온라인 저장소에서 라이브러리를 설치한다. 받기 전에 확인받는다.
+- 이 Creator 와 맞지 않는 라이브러리는 맞는 버전을 찾아 바뀌는 핀·메소드를 보이고 함께 올린다.
+- 이 PC 에 없는 라이브러리는 받은 곳에서 같은 버전을 설치한다. 내용이 쓰던 것과 다르면 확인받고 받아들인다.
+- `export_library_package` 의 `shareList` 로 온라인 저장소가 될 라이브러리 목록도 만든다.
+- `list_device_events` 가 연결된 장치에 남은 이벤트 로그(기동·정지·고장·다운로드)를 새것부터 읽는다 — 멈춘 까닭을
+  알 수 있다. 심각도와 시각으로 거르고, 이중화 프로젝트면 어느 쪽 장치든 읽는다.
+- `undo_watch_list` 가 감시창 한 칸의 Ctrl+Z·Ctrl+Y 를 한 번 한다.
+- `write_variable_values` 에 첨자 없는 경로와 모든 원소를 담은 JSON 배열을 주면 배열을 통째로 쓴다. 옛 Creator 에서는
+  원소마다 쓴다.
+
+### 변경
+
+- Creator 의 전체 10진/16진 표시 설정이 없어졌다 — 진법을 준 감시창 행 말고는 정수가 어디서나 10진으로 보인다.
+- 래더 상자는 짧은 이름을 입력해도 늘 부르는 FC·FB 의 정식 이름(`Conveyor.Belt`)으로 보이고 읽힌다.
+- `rename_pou`·`rename_dut` 가 C++ 코드의 이름을 바로 바꾼다(전역 요소면 다른 C++ 파일까지). 프로젝트 트리의
+  Ctrl+Z 한 번으로 모두 되돌린다.
+- 네임스페이스 안의 이름이 전역과 같아도 된다. `.Speed` 는 전역 것이다.
+- `add_variable`·`update_variable` 이 변수표가 빨갛게 표시하는 배열 범위·초기값(`[1..0]`, 배열이 아닌 변수의
+  `[5]` 등)을 넣으면 `variable.array_invalid`·`variable.initial_value_invalid` 경고를 낸다. 전에는 빌드에서야
+  실패했다.
+- OUTPUT·IN_OUT 변수는 초기값을 받지 않는다. `add_variable`·`update_variable` 이 값을 주면
+  `variable.initial_value_not_allowed` 로 거절하고(빈 문자열로 지우기는 된다), 이미 값이 든 변수는 빌드가
+  EMD06022 로 실패한다. 변수표도 이 칸을 닫는다.
+
+### 버그 수정
+
+- `read_variable_values` 가 BYTE 배열의 128 이상 원소를 그대로 돌려준다 — 아주 큰 수로 나오던 것이다.
+- `delete_variable` 바로 뒤의 `delete_pou` 가 실패하지 않는다.
+- 장치가 재시작하는 동안 보낸 `start_plc` 가 사라지지 않는다 — `device.transfer_in_progress` 로 답하고 AI 가 다시
+  부른다. 장치에도 맞는 Runtime 이 있어야 한다.
+
+## 0.3.2 — 2026-12-22
+
+**MuLiN Creator TBD(래더 상자 핀 수식어가 들어간 릴리스)가 필요하다** — 그보다 옛 Creator 에서는 아래 상자 핀
+수식어를 받지 않고, 함수 안의 에지도 그대로 빌드된다.
+
+### 새 기능
+
+- AI 가 상자의 BOOL 입력 핀에 상승·하강·반전 수식어를, 파워 입력에 반전·상승·하강(파워 출력은 반전만)을
+  달고 다시 읽는다. 지금까지는 핀 앞에 에지 접점이나 반전 접점을 따로 그려야 했다.
+
+### 변경
+
+- 함수(FC) 본문 안의 상승·하강 — P/N 접점·코일, 상자 핀이나 파워 입력의 에지 — 은 이제 빌드 오류다. 함수의
+  모든 호출이 에지 상태 하나를 나눠 쓰기 때문이다. AI 도 이를 알고 함수 본문에 에지를 두지 않는다. 반전은 그대로
+  쓸 수 있다.
 
 ## 0.3.1 — 2026-12-21
 

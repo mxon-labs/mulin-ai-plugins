@@ -1,0 +1,11 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/mcp.schema.json",
+  "mcpServers": {
+    "mulin-runtime": {
+      "type": "stdio",
+      "command": "./connector/mulin-ai-connector.exe",
+      "args": ["serve"],
+      "cwd": "${PLUGIN_ROOT}"
+    }
+  }
+}

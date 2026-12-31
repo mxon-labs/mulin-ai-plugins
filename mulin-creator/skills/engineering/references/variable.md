@@ -39,6 +39,19 @@ actually now is. **The build will not catch this for you**: a variable left with
 address simply gets one assigned, so the project compiles and the fault surfaces after a
 download, as I/O that doesn't move.
 
+### A value the table shows in red is stored, with a warning
+
+An array whose start index is above its end or that exceeds the variable size limit, or an
+initial value that doesn't fit the type (such as `[5]` on a non-array), is stored as given
+— the variable table shows it in red — and comes back with `variable.array_invalid` or
+`variable.initial_value_invalid`. The build fails for the same reason until you fix it.
+
+### OUTPUT and IN_OUT take no initial value
+
+Giving one is refused with `variable.initial_value_not_allowed`, as the variable table closes
+that cell. A variable that already carries one (from an older file) fails the build with
+EMD06022; clear it with `update_variable` and `initialValue: ""`.
+
 ### `update_variable` renames without asking
 
 `newName` also rewrites every ladder parameter that used the old name. The Creator UI asks
@@ -83,7 +96,7 @@ no `System.` prefix:
 
 - **Renaming a task or a communication item renames its variable.** Read the current name
   from `list_variables` with `scope: "system"` instead of guessing it.
-- **Communication item types are the item itself**: `ModbusTcpClient`, `OpcUaClient`,
+- **The types of the communication items** are `ModbusTcpClient`, `OpcUaClient`,
   `ModbusTcpServer`, `OpcUaServer`, `WebServer`, `EtherCatMaster`. They share `Active`,
   `State` (`DeviceState`), `LastError` (`DeviceError`) and `LastErrorTime`; the rest is
   per type — read it with `get_dut`.
@@ -107,7 +120,9 @@ no `System.` prefix:
   once.
 - `write_variable_values` — **changes what a running machine does**, so it belongs to the
   same "ask first" class as the device calls. A variable the program overwrites every scan
-  loses your value on the next scan.
+  loses your value on the next scan. To write a whole array, give the path without an index
+  and a JSON array holding **every** element, in the order the read returns them; if the
+  count or any element doesn't fit, that item is not written.
 - `watch_variables` · `read_watched_values` · `unwatch_variables` — **one mechanism, not
   three tools.** `watch_variables` puts paths on a list that keeps sampling on its own
   period; `read_watched_values` is the only way the collected value and its history come
@@ -116,7 +131,11 @@ no `System.` prefix:
 - `get_watch_list` · `add_to_watch_list` · `remove_from_watch_list` — **the person's watch
   windows on screen, not the list above.** Use them when the person should see the values;
   they don't feed `read_watched_values`, and `watch_variables` never shows on screen. Rows
-  are not de-duplicated, so read the window before adding to it.
+  are not de-duplicated, so read the window before adding to it. A direct-address row
+  (`%MW10`, `%MD20` …) can be read as another type of the same size and in radix 10/16/2/8
+  — pass `viewType`/`radix` per item to `add_to_watch_list`, or change them with
+  `set_watch_list_view`; the device value doesn't change, but later writes use that type.
+  `undo_watch_list` is the window's Ctrl+Z/Ctrl+Y.
 
 **None of this needs the person's monitoring toggle to be on.** `watch_variables`,
 `read_variable_values` and `write_variable_values` do need a project open and the device

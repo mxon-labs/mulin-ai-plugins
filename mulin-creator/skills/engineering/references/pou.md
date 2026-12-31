@@ -31,7 +31,8 @@ body (LD or C++) that read and write the FB's members. They are not POUs of thei
   that way, so a read can be written back as is.
 - **`add_method` creates one** (`fb`, `name`, optional `language`·`access`·`returnType`). Method
   names only need to be unique inside their FB, but an instruction name (`SCALE`, `ADD` …) is
-  still a reserved word and is refused. Give `returnType` (`BOOL`, `DINT`, a user DUT …) to get a
+  still a reserved word and is refused, and so are the FB's own name and, for a `cxx` method,
+  `main` and `methods`. Give `returnType` (`BOOL`, `DINT`, a user DUT …) to get a
   return value; leave it out for none. No tool changes it afterwards — the user does that from
   the method's **Property** in the project tree.
 - **A `private` method can only be called from its own FB's body and methods.** Calling it
@@ -52,17 +53,26 @@ ones don't behave the way a GUI user would expect.
   match the target. That is a safety check firing, not a bug to work around: the underlying
   UI path deletes *everything selected*, so the tool refuses rather than risk taking more
   than you named. Built-in FC/FBs are refused separately with `pou.builtin_readonly`.
-- **`rename_pou` closes its own warning dialog** and returns the text as
-  `pou.rename_failed`. So a rename failure arrives as an ordinary error response — there is
-  no dialog left open for you to find, and nothing for the user to click.
+- **`rename_pou` opens no dialog.** It applies the default choices of the preview a person
+  gets when renaming in the tree. The POU's own C++ code changes right away; the POU's folder
+  and its C++ body file are renamed on disk at the next save. A bad or taken name changes nothing and
+  comes back as `pou.rename_failed`. A person can undo the whole rename with one Ctrl+Z in
+  the project tree.
+- **Renaming a global element also changes its name in other C++ files.** For an element in a
+  namespace, bare short names in other files are left alone because they may mean something
+  else — build afterwards to find what is left.
 
 ## Namespaces
 
 - **Put an FC or FB in a namespace when you create it** — `add_pou` with `namespace:
   "Conveyor"`, or `name: "Conveyor.Belt"`. Giving both is fine only if they agree;
   otherwise it is `namespace.mismatch`. A PRG never has one.
-- **The short name of a namespaced element can't also be a global name**, and a namespace's
-  first segment can't be a global name either — `pou.invalid_name` says which one collides.
+- **A namespaced element may share its short name with a global one.** Inside that namespace
+  the bare name means the namespace's own element; write `.Belt` (ladder operands, type names)
+  or `::Belt` (C++) for the global one. With `Conveyor` in USING the bare name is ambiguous.
+  Build warning `WMD02016` lists names that also exist globally — check that each one
+  means what you intended. A namespace's first segment still can't be a global name
+  (`pou.invalid_name`).
   `Mulin`·`Redundancy`·`Controller`·`Project` can't start a namespace.
 - **Moving is `rename_pou`.** A dotted `newName` moves it there; a bare `newName` keeps the
   namespace it has; `namespace: ""` moves it back to the global scope. Instance variables
@@ -93,8 +103,9 @@ ones don't behave the way a GUI user would expect.
   can write `Belt` or `State#Active`. Only direct members open: `Conveyor` doesn't open
   `Conveyor.Inner`. `list_pous` shows a POU's list; the project-wide list is the
   `usingNamespaces` key of `/info` in `update_object_data`.
-- **What you write is what is saved.** Ladder, variable and DUT tools store `Belt` as `Belt`
-  and `Conveyor.Belt` as `Conveyor.Belt`, and reads give back the same text. A short name
+- **What you write is what is saved, except the FC or FB of a ladder box.** Variable types, DUT
+  members and ladder operands store `Belt` as `Belt` and `Conveyor.Belt` as `Conveyor.Belt`,
+  and reads give back the same text. A box always reads back the qualified name. A short name
   depends on the USING list of the place it is written in: if a later change hides it, the
   text stays and the build or code check reports it.
 - **`update_pou` replaces the whole list** — send every namespace you want kept; `[]`
