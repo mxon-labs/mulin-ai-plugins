@@ -60,6 +60,9 @@ takes names only.
   one with `variable.initial_value_not_allowed` (clearing it with an empty string still works),
   and a variable that already has one fails the build with EMD06022. The variable table closes
   that cell too.
+- When a library is replaced or uninstalled on this PC while a project is using it, the project
+  keeps the earlier one until you pick the version again or reopen it. The AI sees this and tells
+  you, and it no longer mistakes a library that can't be read right now for one that is missing.
 
 ### Fixed
 
