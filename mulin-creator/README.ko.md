@@ -125,15 +125,16 @@ Codex 의 HTTP 방식(`url` + `bearer_token_env_var`)은 쓰지 않는다 — UR
 
 ## 그 외 MCP 클라이언트
 
-[Releases](https://github.com/mxon-labs/mulin-plugins/releases) 에서 가장 최근 `mulin-creator` 의
-소스를 받아 풀고, 브리지를 stdio 방식으로 띄운다. 푼 곳을 `<저장소 경로>` 라 한다.
+[Tags](https://github.com/mxon-labs/mulin-plugins/tags) 에서 가장 최근 `mulin-creator` 버전의
+소스 zip 을 받아 풀고, 브리지를 stdio 방식으로 띄운다. 푼 곳을 `<저장소 경로>` 라 한다.
+0.3.1 까지는 태그 이름이 `v0.3.1` 꼴이고 `scripts` 가 소스의 맨 위에 있으므로 경로에서 `mulin-creator\` 를 뺀다.
 
 ```
 powershell.exe -NoProfile -ExecutionPolicy Bypass -File "<저장소 경로>\mulin-creator\scripts\Start-McpBridge.ps1"
 ```
 
 **클라이언트의 플러그인 캐시를 대신 가리키지 않는다** — 재설치할 때 갈리는
-경로다. 새 버전은 새 Release 를 받는다. `main` 브랜치는 아직 출시하지 않은 Creator 가
+경로다. 새 버전은 그 소스를 다시 받는다. `main` 브랜치는 아직 출시하지 않은 Creator 가
 필요할 수 있다.
 
 ## Creator 창이 둘 이상일 때

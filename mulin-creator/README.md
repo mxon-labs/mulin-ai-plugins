@@ -131,16 +131,17 @@ breaks the moment the port changes. The bridge exists to eliminate exactly that 
 
 ## Other MCP clients
 
-Download the source of the latest `mulin-creator` release from
-[Releases](https://github.com/mxon-labs/mulin-plugins/releases), unpack it, and launch the bridge
-over stdio. Call wherever you unpacked it `<repo path>`.
+Download the source zip of the latest `mulin-creator` version from
+[Tags](https://github.com/mxon-labs/mulin-plugins/tags), unpack it, and launch the bridge
+over stdio. Call wherever you unpacked it `<repo path>`. Up to 0.3.1 the tags are named `v0.3.1`
+and `scripts` is at the top of the source, so leave `mulin-creator\` out of the path.
 
 ```
 powershell.exe -NoProfile -ExecutionPolicy Bypass -File "<repo path>\mulin-creator\scripts\Start-McpBridge.ps1"
 ```
 
 **Don't point at a client's plugin cache instead** — those paths get rewritten on reinstall.
-For a new version, download the new release. The `main` branch can need a Creator that is not
+For a new version, download its source again. The `main` branch can need a Creator that is not
 released yet.
 
 ## When more than one Creator window is running

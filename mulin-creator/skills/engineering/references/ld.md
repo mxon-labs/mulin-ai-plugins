@@ -18,7 +18,7 @@ them** — every element has `from`/`to` (line ids). This is exactly the shape
 ```
 
 **Trimmed to the topology** — a real read also carries `negated` and `edge` on every
-contact. `localId` is not trimmed: read always sends it, and `set_ld_networks` **requires
+contact and on every box pin that takes a modifier. `localId` is not trimmed: read always sends it, and `set_ld_networks` **requires
 it on every element** (omit it and they all default to 0 and collide, `params.invalid`).
 
 cA and cB branch off the left rail and merge at line 1; cC follows in series.
@@ -95,7 +95,16 @@ the server still demands it**, as a check that the element is the kind you think
 - `params` accepts either an array or a name map, meaning the same thing either way.
   **`update_ld_element` merges** (only the names you give change);
   **`insert_ld_element`·`set_ld_networks` replace the whole thing**.
-- **Boxes have no modifiers** (even the GUI can't toggle invert/edge-detect on them).
+- **Box pin modifiers use the contact words, one per pin.** A pin that takes one — an input
+  that accepts only BOOL (or a BOOL alias) and is not a rail — carries `negated: true` or
+  `edge: "rising"`/`"falling"` on its `params` entry; only the array form can carry them.
+  The box's power input (EN, or a function block's rail pin) takes `powerIn: {"edge": "rising"}`
+  or `{"negated": true}`; the power output takes `powerOut: {"negated": true}` only. Read sends
+  pin modifiers on every pin that takes one and `powerIn`·`powerOut` only when set. A modifier
+  the pin cannot take is skipped without an error — read back to check.
+- **No rising or falling edge inside a function (FC) body.** P/N contacts, P/N coils, a box
+  pin `edge` and a `powerIn` edge in an FC (not an FB method) fail the build with `EMD02253` —
+  an FC has no instance, so every call would share one edge state. `negated` is fine there.
 - **`inv` and `end` have no fields** — `inv` inverts the power rail at that point (Siemens
   `NOT`); `end` stops the whole task period, so the programs that follow it in the same task
   do not run this cycle (Omron NJ/NX `End`). Insert and delete them like any other element;
@@ -155,10 +164,10 @@ with `ld.param_is_rail`.
   no power-output pin at all — don't assume the first input and first output always pair
   up.
 - **Strip `rail` before you write the box back.** Read puts it on the parameter entry, but
-  the write schema allows only `name`, `value` and `access` and forbids anything else. The
-  server itself ignores the extra key, but a client that validates the schema will refuse
-  the call before it ever gets there — so "read it and send it back unchanged" is exactly
-  the move that breaks.
+  the write schema allows only `name`, `value`, `access`, `negated` and `edge` and forbids
+  anything else. The server itself ignores the extra key, but a client that validates the
+  schema will refuse the call before it ever gets there — so "read it and send it back
+  unchanged" is exactly the move that breaks.
 
 Right shape: `contact → SR box (give only R) → coil` — the contact feeds the left rail
 (`S1`), the coil receives the right rail (`Q1`); neither is a parameter you set. **FC boxes
